@@ -1,9 +1,9 @@
 import streamlit as st
 
-st.title('DS4420 Project App Deployment Test')
+st.title('DS4420 Forecasting Energy Demand')
 st.write('Heyyyyyy!')
 
-tab1, tab2, tab3 = st.tabs(["Landing Page", "Visualizations"])
+tab1, tab2 = st.tabs(["Landing Page", "Visualizations"])
 
 with tab1: 
     st.write("Forecasting energy demand is a significant challenge in energy research, as accurate predictions" \
@@ -13,16 +13,8 @@ with tab1:
     "energy consumption in the Northeastern region, such as Massachusetts. The goal is not only to forecast the " \
     "demand accurately, but also to estimate the uncertainty in those predictions. We reviewed previous literature " \
     "to examine how other studies have addressed this issue using various machine learning methods.")
-    name = st.text_input('What\'s your name?')
-    if name:
-        st.write(f'whaddup, {name}!')
 
-    age = st.slider('How old are you:', 0, 100, 25)
-    if age < 18:
-        st.write(f'ur small.')
-    if age >= 18 and age <= 30:
-        st.write(f"wowwwww")
-    if age > 30:
-        st.write(f"you're maybe slightly older than I expected...")
+with tab2:
+    st.write("this is where the interactive visualization will be stored...")
 
 # app name: https://ds4420-project.streamlit.app/
