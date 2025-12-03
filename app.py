@@ -23,7 +23,9 @@ def load_data():
 
 combined = load_data()
 
-homepage, timeseries, credits = st.tabs(["HomePage", "Interactive Time Series", "Credits"])
+homepage, timeseries, bayesian, credits = st.tabs(["HomePage", "Interactive Time Series", "Bayesian Models", "Credits"])
+
+
 # ---------------- TAB 1
 with homepage:
     st.write("Hello, this is an energy consumption forecasting project. here i put the  rest of the fancy words that I am too lazy to elaborate upon rn ✌🏻😗")
@@ -79,6 +81,11 @@ with timeseries:
     st.write(f"**MAPE:** {mape:.2f} %")
 
 # ---------------- TAB 3
+
+with bayesian:
+    st.text("LOLLLLLL")
+
+# ---------------- TAB 4
 
 with credits:
     st.write("This deployment was created by Renee Cai and Brendan Ferguson for their DS4420 Final Project Fall 2025. Happy Holidays to all viewing the project! ")
