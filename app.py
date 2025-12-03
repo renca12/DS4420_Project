@@ -1,20 +1,84 @@
 import streamlit as st
+from interactive import run_forecast_pipeline
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
 
 st.title('DS4420 Forecasting Energy Demand')
-st.write('Heyyyyyy!')
 
-tab1, tab2 = st.tabs(["Landing Page", "Visualizations"])
+@st.cache_data
+def load_data():
+    energy = pd.read_csv("data/energy_neu.csv")
+    weather = pd.read_csv("data/avg_ne_weather.csv")
+    energy = energy.rename(columns={'period':'DATE', 'Value':'consumption', 'Date':'DATE'})
+    energy['DATE'] = pd.to_datetime(energy['DATE'])
+    weather['DATE'] = pd.to_datetime(weather['DATE'])
+    weather['TAVG'] = (weather['TMIN'] + weather['TMAX']) / 2
 
-with tab1: 
-    st.write("Forecasting energy demand is a significant challenge in energy research, as accurate predictions" \
-    " will enable more effective planning of energy allocation and help homeowners better predict their utilit" \
-    "y pricing. The type of energy forecasting demand that we aim to study is also known as STLF, or short-term " \
-    "load forecasting. This project aims to combine Time Series forecasting and Bayesian modeling to predict " \
-    "energy consumption in the Northeastern region, such as Massachusetts. The goal is not only to forecast the " \
-    "demand accurately, but also to estimate the uncertainty in those predictions. We reviewed previous literature " \
-    "to examine how other studies have addressed this issue using various machine learning methods.")
+    combined = pd.merge(weather, energy, on='DATE', how='inner')
+    combined = combined.sort_values('DATE')
+    combined['trend'] = np.arange(len(combined))
 
-with tab2:
-    st.write("this is where the interactive visualization will be stored...")
+    return combined
 
-# app name: https://ds4420-project.streamlit.app/
+combined = load_data()
+
+homepage, timeseries, credits = st.tabs(["HomePage", "Interactive Time Series", "Credits"])
+# ---------------- TAB 1
+with homepage:
+    st.write("Hello, this is an energy consumption forecasting project. here i put the  rest of the fancy words that I am too lazy to elaborate upon rn ✌🏻😗")
+
+# ----------------- TAB 2
+with timeseries:
+    
+    st.subheader("Try adjusting these settings and see what happens! ")
+
+    numlags = st.slider(
+        "Number of Lags (recommended to sit around 60)",
+        min_value=3,
+        max_value=90,
+        value=60,
+        step=1
+    )
+
+    weather_var = st.selectbox(
+        "Select Weather Variable",
+        ["TAVG", "PRCP", "TMIN", "TMAX"], 
+        index=0
+    )
+
+    st.write("Building a interactive model with ", numlags, "lags and ",weather_var," weather type")
+    with st.spinner(f"Running model using '{weather_var}'..."):
+        preds, test, beta = run_forecast_pipeline(
+            combined,
+            numlags=numlags,
+            weather_var=weather_var
+        )
+
+    fig, ax = plt.subplots(figsize=(14,6))
+
+    ax.plot(test['DATE'], test['consumption'], label="Actual", linewidth=2)
+    ax.plot(test['DATE'], preds.values, label="Predicted", linestyle="--")
+
+    ax.set_title(f"Forecast with {numlags} Lags — Weather: {weather_var}")
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Consumption")
+    ax.legend()
+    ax.grid(True)
+
+    st.pyplot(fig)
+
+    actuals = test['consumption'].values
+    rmse = np.sqrt(np.mean((actuals - preds.values)**2))
+    mae = np.mean(np.abs(actuals - preds.values))
+    mape = np.mean(np.abs((actuals - preds.values) / actuals)) * 100
+
+    st.subheader("Model Performance")
+    st.write(f"**RMSE:** {rmse:.2f}")
+    st.write(f"**MAE:**  {mae:.2f}")
+    st.write(f"**MAPE:** {mape:.2f} %")
+
+# ---------------- TAB 3
+
+with credits:
+    st.write("This deployment was created by Renee Cai and Brendan Ferguson for their DS4420 Final Project Fall 2025. Happy Holidays to all viewing the project! ")
