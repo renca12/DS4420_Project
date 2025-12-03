@@ -7,8 +7,19 @@ Inspiration for this problem exploration comes from my shock at receiving Octobe
 
 
 
-How to run the streamlit app: 
+### How to run the streamlit app: 
+1. Ensure that you have all the necessary libraries to run these files. 
+    - ```Pip``` or ```Pip3```
+    - ```NumPy```
+    - ```Pandas```
+    - ```Matplotlib```
+    - ```streamlit```
+    - ```datetime```
+2. In your command line, navigate to the directory you'd like to keep the files. 
+3. Once in the directory, either clone the repository, or download all files into the directory. 
+4. Once done successfully, run the following in the CLI: 
 
-Once git is cloned (or at least all files are downloaded), run the following in the terminal (while in the correct directory): 
-
+```
 streamlit run app.py
+```
+5. Once you have done so, a tab on your preferred Windows browser should pop up and display the streamlit application. 
