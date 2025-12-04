@@ -28,8 +28,10 @@ homepage, timeseries, bayesian, credits = st.tabs(["Home Page", "Interactive Tim
 
 # ----------------- TAB 1
 with homepage:
-    st.write("Hello, this is an energy consumption forecasting project. here i put the  rest of the fancy words that I am too lazy to elaborate upon rn ✌🏻😗")
+    st.write("The project aims to tackle short-term energy forecasting using time series forecasting and Bayesian modeling. We will be extracting the data from an API: the U.S. Energy Information Administration open data API, and a publicly available dataset: the National Centers for Environmental Information site from the National Oceanic and Atomospheric Administration. These are public resources that will allow us to take very current data to make our predictions. ")
 
+    st.image("assets/eia.png")
+    st.image("assets/NOAA.png")
 # ----------------- TAB 2
 with timeseries:
     st.header("Interactive Time Series Plots")
