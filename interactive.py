@@ -77,7 +77,6 @@ combined['trend'] = np.arange(len(combined))
 def run_forecast_pipeline(combined, numlags=60, weather_var="TAVG"):
     df = combined.copy()
 
-
     for i in range(1, numlags+1):
         df[f'lag{i}'] = df['consumption'].shift(i)
 

@@ -23,16 +23,16 @@ def load_data():
 
 combined = load_data()
 
-homepage, timeseries, bayesian, credits = st.tabs(["HomePage", "Interactive Time Series", "Bayesian Models", "Credits"])
+homepage, timeseries, bayesian, credits = st.tabs(["Home Page", "Interactive Time Series", "Bayesian Models", "Credits"])
 
 
-# ---------------- TAB 1
+# ----------------- TAB 1
 with homepage:
     st.write("Hello, this is an energy consumption forecasting project. here i put the  rest of the fancy words that I am too lazy to elaborate upon rn ✌🏻😗")
 
 # ----------------- TAB 2
 with timeseries:
-    
+    st.header("Interactive Time Series Plots")
     st.subheader("Try adjusting these settings and see what happens! ")
 
     numlags = st.slider(
@@ -83,7 +83,13 @@ with timeseries:
 # ---------------- TAB 3
 
 with bayesian:
-    st.text("LOLLLLLL")
+    pp_check, comp = st.tabs(['PP Check', 'Comparison'])
+    with pp_check:
+        st.image("plots/pp_check.png")
+        st.text("Distribution of actual test values (black) vs posterior predictions of test values (light blue)")
+    with comp:
+        st.image("plots/pred_vs_actual.png")
+        st.text("Posterior prediction test means with 95% Confidence Interval vs actual test values")
 
 # ---------------- TAB 4
 
