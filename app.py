@@ -36,10 +36,10 @@ with timeseries:
     st.subheader("Try adjusting these settings and see what happens! ")
 
     numlags = st.slider(
-        "Number of Lags (recommended to sit around 60)",
+        "Number of Lags (recommended to sit around 51)",
         min_value=3,
         max_value=90,
-        value=60,
+        value=51,
         step=1
     )
 
