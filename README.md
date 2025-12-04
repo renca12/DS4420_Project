@@ -7,7 +7,7 @@ Inspiration for this problem exploration comes from my shock at receiving Octobe
 
 
 
-### How to run the streamlit app: 
+### How to run the Streamlit app if the link does not work: 
 1. Ensure that you have all the necessary libraries to run these files. 
     - ```Pip``` or ```Pip3```
     - ```NumPy```

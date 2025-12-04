@@ -28,8 +28,20 @@ homepage, timeseries, bayesian, credits = st.tabs(["Home Page", "Interactive Tim
 
 # ----------------- TAB 1
 with homepage:
-    st.write("Hello, this is an energy consumption forecasting project. here i put the  rest of the fancy words that I am too lazy to elaborate upon rn ✌🏻😗")
+    st.write("The project aims to tackle the issues currently faced by short-term energy forecasting. " \
+    "Short-term energy forecasting is crucial for enhancing grid reliability and planning, particularly"
+    " in regions like the U.S. Northeast, where consumption is significantly influenced by daily weather " \
+    "fluctuations. In this project, we investigate two complementary approaches for short-term energy" \
+    " forecasting: a lag-based time series regression model and a Bayesian lognormal regression model. " \
+    " By comparing the performance, interpretability, and predictive behavior of both methods, we aim " \
+    "to highlight the strengths and limitations of traditional and probabilistic modeling approaches. " \
+    "We will be extracting the data from an API: the U.S. Energy Information Administration open data " \
+    "API, and a publicly available dataset: the National Centers for Environmental Information site from " \
+    "the National Oceanic and Atomospheric Administration. These are public resources that will allow us" \
+     "to take very current data to make our predictions. ")
 
+    st.image("assets/eia.png")
+    st.image("assets/NOAA.png")
 # ----------------- TAB 2
 with timeseries:
     st.header("Interactive Time Series Plots")
