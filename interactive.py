@@ -26,22 +26,6 @@ def forecast_next(consumption_history, weather_next, dow_next, beta_series,
     x_vec = np.array([x[col] for col in beta_series.index])
     return float(np.dot(x_vec, beta_series.values))
 
-# my beautiful acf plot
-def manual_acf(series, max_lag):
-    series = np.array(series)
-    n = len(series)
-    mean = np.mean(series)
-    var = np.var(series)
-    
-    acf_vals = []
-    for lag in range(max_lag + 1):
-        if lag == 0:
-            acf_vals.append(1.0)  # autocorr at 0 always 1
-        else:
-            cov = np.sum((series[:-lag] - mean) * (series[lag:] - mean)) / n
-            acf_vals.append(cov / var)
-    return np.array(acf_vals)
-
 
 # --------------------
 
