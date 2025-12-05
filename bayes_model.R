@@ -45,7 +45,7 @@ plot(data_brm)
 # Setting manual prior based on initial model results
 
 manual_prior <- c(
-  brms::prior(normal(12.5, 5), class = "Intercept"),
+  brms::prior(normal(12.5, 0.5), class = "Intercept"),
   brms::prior(exponential(1 / 0.49), class = "sds", coef = "s(TMAX)"),
   brms::prior(exponential(1 / 0.41), class = "sds", coef = "s(TMIN)"), 
   brms::prior(normal(0, 1), class= "b", coef = "TOBS")
@@ -54,7 +54,7 @@ manual_prior <- c(
 # Running model with manual priors
 
 man_data_brm <- brm(value ~ s(TMAX) + s(TMIN) + TOBS, 
-                 family = Gamma(link='log'),
+                 family = lognormal(),
                  data = X_train,
                  chains = 4, 
                  iter = 2000, 
